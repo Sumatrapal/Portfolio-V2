@@ -28,7 +28,7 @@ const achievements = [
   { rank:"SIH", suffix:"", title:"Smart India Hackathon", detail:"Technical team involvement" },
 ];
 
-const navItems = [["About","about"],["Expertise","expertise"],["Work","projects"],["Experience","experience"],["Research","research"],["Contact","contact"]];
+const navItems = [["About","about"],["Expertise","expertise"],["Work","projects"],["Experience","experience"],["Contact","contact"]];
 const currentYear = new Date().getFullYear();
 
 function ThemeToggle({ dark, setDark }) {
@@ -94,19 +94,14 @@ function App() {
           <div className="timeline">{experience.map((item)=><article className="timeline-item" key={item.company}><div className="timeline-meta"><p>{item.period}</p><span>{item.mode}</span></div><div className="timeline-content"><p className="company">{item.company}</p><h3>{item.role}</h3><p>{item.description}</p><div className="tech-list">{item.stack.map((tech)=><span key={tech}>{tech}</span>)}</div></div></article>)}</div>
         </section>
 
-        <section id="research" className="research section-pad">
-          <div className="research-mark">RESEARCH / 01</div>
-          <div className="research-grid"><div><p className="section-index">05 / RESEARCH</p><h2>FoodChain <em>AI</em></h2></div><div className="research-copy"><p className="research-title">Context-Aware Prioritization for Efficient First-Claim Surplus Food Redistribution</p><p>A community-focused research concept exploring how context-aware prioritization could help redistribute surplus food more efficiently.</p><div className="research-method"><span>Swift / SwiftUI</span><span>Firebase</span><span>Classification concepts</span><span>Context prioritization</span></div><p className="status"><strong>Presentation status:</strong> Accepted for online presentation at ARISE-2026 and selected for IMPACT 2026. Publication status should be confirmed before citation.</p></div></div>
-        </section>
-
         <section id="achievements" className="achievements section-pad">
-          <div className="section-heading"><p className="section-index">06 / ACHIEVEMENTS</p><h2>Beyond the<br/>classroom.</h2></div>
+          <div className="section-heading"><p className="section-index">05 / ACHIEVEMENTS</p><h2>Beyond the<br/>classroom.</h2></div>
           <div className="achievement-grid">{achievements.map((item)=><article className="achievement" key={item.title}><div className="achievement-rank">{item.rank}<small>{item.suffix}</small></div><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div>
         </section>
 
-        <section className="education section-pad"><p className="section-index">07 / EDUCATION</p><div className="education-row"><h2>Chandigarh University</h2><div><h3>Bachelor of Engineering</h3><p>Computer Science Engineering · Expected 2028</p></div></div></section>
+        <section className="education section-pad"><p className="section-index">06 / EDUCATION</p><div className="education-row"><h2>Chandigarh University</h2><div><h3>Bachelor of Engineering</h3><p>Computer Science Engineering · Expected 2028</p></div></div></section>
 
-        <section id="contact" className="contact section-pad"><p className="section-index">08 / CONTACT</p><h2>Let’s build<br/><em>something meaningful.</em></h2><a className="contact-email" href="mailto:sumatrapal10@gmail.com">sumatrapal10@gmail.com <ArrowUpRight size={22}/></a><div className="contact-links"><a href="https://github.com/Sumatrapal" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/sumatrapal/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:sumatrapal10@gmail.com"><Mail size={18}/> Email</a></div></section>
+        <section id="contact" className="contact section-pad"><p className="section-index">07 / CONTACT</p><h2>Let’s build<br/><em>something meaningful.</em></h2><a className="contact-email" href="mailto:sumatrapal10@gmail.com">sumatrapal10@gmail.com <ArrowUpRight size={22}/></a><div className="contact-links"><a href="https://github.com/Sumatrapal" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/sumatrapal/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:sumatrapal10@gmail.com"><Mail size={18}/> Email</a></div></section>
       </main>
       <footer className="footer section-pad"><a className="wordmark" href="#top">SUMATRA PAL<span>.</span></a><p>© {currentYear} Sumatra Pal</p><a href="#top">Back to top <ArrowDown size={14}/></a></footer>
     </>
