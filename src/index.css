@@ -1,0 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:96px; }
+body { margin:0; min-width:320px; font-family:"Inter",sans-serif; background:var(--bg); color:var(--text); transition:background .25s,color .25s; }
+button,a { font:inherit; }
+a { color:inherit; text-decoration:none; }
+img { display:block; max-width:100%; }
+h1,h2,h3,p { margin-top:0; }
+h1,h2,h3,.wordmark { font-family:"Space Grotesk",sans-serif; }
+::selection { background:var(--blue); color:white; }
+:focus-visible { outline:3px solid var(--blue-light); outline-offset:4px; }
