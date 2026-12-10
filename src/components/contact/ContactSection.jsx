@@ -66,7 +66,7 @@ function ContactSection() {
           LinkedIn <ArrowUpRight size={15} />
         </a>
         <a href="mailto:sumatrapal10@gmail.com"><Mail size={16} /> Email</a>
-        <a href="/resume.pdf" download>Resume <Download size={15} /></a>
+        <a href="/.pdf" download>Resume <Download size={15} /></a>
       </motion.div>
     </section>
   );
