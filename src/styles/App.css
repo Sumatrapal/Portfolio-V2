@@ -382,3 +382,62 @@
   .journey-preview-card:hover,.journey-preview-card:hover .journey-preview-arrow{transform:none}
   .mobile-menu a.active::before{transition:none}
 }
+
+/* Motion details */
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:0;top:15%;right:3%;width:48%;height:68%;background-image:linear-gradient(to right,color-mix(in srgb,var(--blue) 8%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--blue) 8%,transparent) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000 15%,transparent 74%);pointer-events:none}
+.hero-copy,.portrait-placeholder{z-index:1}
+.portrait-placeholder{will-change:transform}
+.portrait-orbits{position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--blue);stroke-width:1;opacity:.5;pointer-events:none}
+.portrait-orbits ellipse,.portrait-orbits path{stroke-dasharray:3 10;animation:orbit-drift 38s linear infinite}
+.portrait-orbits circle{fill:var(--blue);stroke:none}
+.portrait-spark{position:absolute;z-index:3;width:5px;height:5px;border-radius:50%;background:var(--blue-light);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 10%,transparent);pointer-events:none;animation:spark-float 5s ease-in-out infinite}
+.portrait-spark-one{left:10%;top:32%}
+.portrait-spark-two{right:12%;bottom:23%;width:4px;height:4px;animation-delay:-2.2s}
+.portrait-caption{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.hero-scroll svg{color:var(--blue)}
+.section-heading h2,.about h2{position:relative}
+.section-heading-stroke{position:absolute;left:0;bottom:-10px;display:block;width:46px;height:2px;transform-origin:left;background:var(--blue)}
+.project-card{position:relative;transform-style:preserve-3d}
+.project-card:before{content:"";position:absolute;z-index:5;top:0;left:0;width:100%;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.project-card:focus-within:before{transform:scaleX(1)}
+.project-card-inner{height:100%;transform-style:preserve-3d;transition:transform .24s ease}
+.project-card:focus-within{border-color:color-mix(in srgb,var(--blue) 45%,var(--border));box-shadow:0 18px 45px #0000000a}
+.skill-card-top svg,.exploring-icon svg,.interest-card>svg{transition:transform .25s ease,color .25s ease}
+.skill-card:hover .skill-card-top svg,.exploring-card:hover .exploring-icon svg,.interest-card:hover>svg{transform:translateY(-2px);color:var(--blue)}
+.milestone-list button{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.milestone-list button:hover{transform:translateX(3px)}
+.timeline-progress{position:absolute;z-index:1;top:8px;bottom:8px;left:calc(30% - 1px);width:2px;transform-origin:top;background:var(--blue);pointer-events:none}
+.terminal-window{transition:border-color .25s ease,box-shadow .25s ease}
+.terminal-window:focus-within{border-color:color-mix(in srgb,var(--blue) 45%,var(--border));box-shadow:0 20px 55px #00000010}
+.terminal-form button{transition:transform .18s ease,border-color .18s ease,color .18s ease,background .18s ease}
+.terminal-form button:active{transform:scale(.97)}
+.contact-links a:active,.button:active{transform:translateY(1px)}
+@keyframes orbit-drift{to{stroke-dashoffset:-260}}
+@keyframes spark-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(hover:hover) and (pointer:fine){
+  .project-card:hover .project-card-inner{transform:perspective(1200px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg))}
+  .project-card:hover:before{transform:scaleX(1)}
+}
+@media(max-width:1100px){
+  .timeline-progress{left:calc(28% - 1px)}
+}
+@media(max-width:900px){
+  .hero:before{right:0;width:100%;height:50%;top:20%}
+  .portrait-placeholder{min-height:0;aspect-ratio:1020 / 1218}
+  .timeline-progress{left:4px}
+}
+@media(max-width:600px){
+  .portrait-placeholder{min-height:0;aspect-ratio:1020 / 1218}
+  .portrait-orbits{opacity:.35}
+  .portrait-spark{width:4px;height:4px}
+  .project-card-inner{height:auto}
+  .project-card:hover .project-card-inner{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .portrait-placeholder{will-change:auto}
+  .portrait-orbits ellipse,.portrait-orbits path,.portrait-spark{animation:none}
+  .project-card-inner,.milestone-list button,.terminal-form button,.skill-card-top svg,.exploring-icon svg,.interest-card>svg{transition:none}
+  .project-card:hover .project-card-inner,.milestone-list button:hover{transform:none}
+  .project-card:before{transition:none}
+}

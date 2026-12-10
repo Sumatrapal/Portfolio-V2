@@ -1,23 +1,16 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { achievements } from "../../data/achievements";
 import CertificateLink from "../shared/CertificateLink";
+import SectionHeading from "../shared/SectionHeading";
 
 function AchievementsSection() {
   const reducedMotion = useReducedMotion();
 
   return (
     <section id="achievements" className="achievements section-pad">
-      <motion.div
-        className="section-heading"
-        {...(reducedMotion
-          ? {}
-          : { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 } })}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55 }}
-      >
-        <p className="section-index">06 / ACHIEVEMENTS</p>
-        <h2>Milestones beyond<br />the classroom.</h2>
-      </motion.div>
+      <SectionHeading index="06 / ACHIEVEMENTS">
+        Milestones beyond<br />the classroom.
+      </SectionHeading>
       <div className="achievement-grid">
         {achievements.map((item, index) => (
           <motion.article

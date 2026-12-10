@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Award } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { certificates } from "../../data/certificates";
+import SectionHeading from "../shared/SectionHeading";
 import "./CertificatesSection.css";
 
 function CertificatesSection() {
@@ -38,10 +39,9 @@ function CertificatesSection() {
 
   return (
     <section id="certificates" className="certificates section-pad">
-      <div className="section-heading">
-        <p className="section-index">07 / CERTIFICATES</p>
-        <h2>Learning, made<br /><em>visible.</em></h2>
-      </div>
+      <SectionHeading index="07 / CERTIFICATES">
+        Learning, made<br /><em>visible.</em>
+      </SectionHeading>
       <div className="certificate-gallery">
         <div className="certificate-viewer">
           <div

@@ -1,15 +1,15 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { interests } from "../../data/interests";
+import SectionHeading from "../shared/SectionHeading";
 
 function BeyondCodeSection() {
   const reducedMotion = useReducedMotion();
 
   return (
     <section id="beyond-code" className="beyond-code section-pad">
-      <div className="section-heading">
-        <p className="section-index">BEYOND THE CODE</p>
-        <h2>Room for other<br />kinds of making.</h2>
-      </div>
+      <SectionHeading index="BEYOND THE CODE">
+        Room for other<br />kinds of making.
+      </SectionHeading>
       <div className="interest-grid">
         {interests.map(({ title, note, Icon }, index) => (
           <motion.article

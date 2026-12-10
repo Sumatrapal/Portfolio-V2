@@ -35,3 +35,14 @@
 @media(max-width:850px){.certificate-gallery{grid-template-columns:1fr;gap:42px}.certificate-stage{width:min(100%,680px)}.certificate-details{max-width:680px;margin:0 auto}}
 @media(max-width:600px){.certificates{padding-top:76px;padding-bottom:76px}.certificate-gallery{gap:34px}.certificate-layer-2{transform:translate(10px,12px) rotate(1deg)}.certificate-layer-1{transform:translate(5px,6px) rotate(.5deg)}.certificate-controls{margin-top:22px}.certificate-details h3{font-size:30px}.certificate-details dl>div{grid-template-columns:74px 1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){.certificate-progress span,.certificate-controls button{transition:none}}
+.certificate-preview-image{transition:transform .45s ease}
+.certificate-controls button:active{transform:scale(.96)}
+.certificate-topics span{transition:border-color .2s ease,color .2s ease}
+.certificate-topics span:hover{border-color:var(--blue);color:var(--blue)}
+@media(hover:hover) and (pointer:fine){
+  .certificate-stage:hover .certificate-preview-image{transform:scale(1.012)}
+  .certificate-controls button:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .certificate-preview-image,.certificate-controls button,.certificate-topics span{transition:none}
+}

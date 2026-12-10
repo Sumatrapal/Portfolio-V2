@@ -1,24 +1,29 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { experience } from "../../data/experience";
 import CertificateLink from "../shared/CertificateLink";
+import SectionHeading from "../shared/SectionHeading";
 
 function ExperienceSection() {
   const reducedMotion = useReducedMotion();
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 75%", "end 35%"],
+  });
+  const timelineProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   return (
     <section id="experience" className="experience section-pad">
-      <motion.div
-        className="section-heading"
-        {...(reducedMotion
-          ? {}
-          : { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 } })}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55 }}
-      >
-        <p className="section-index">04 / EXPERIENCE</p>
-        <h2>Learning through<br />real work.</h2>
-      </motion.div>
-      <div className="timeline">
+      <SectionHeading index="04 / EXPERIENCE">
+        Learning through<br />real work.
+      </SectionHeading>
+      <div className="timeline" ref={timelineRef}>
+        <motion.span
+          className="timeline-progress"
+          aria-hidden="true"
+          style={{ scaleY: reducedMotion ? 1 : timelineProgress }}
+        />
         {experience.map((item, index) => (
           <motion.article
             className="timeline-item"

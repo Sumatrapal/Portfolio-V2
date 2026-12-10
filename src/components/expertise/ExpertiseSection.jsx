@@ -1,22 +1,15 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { skills } from "../../data/skills";
+import SectionHeading from "../shared/SectionHeading";
 
 function ExpertiseSection() {
   const reducedMotion = useReducedMotion();
 
   return (
     <section id="expertise" className="expertise section-pad">
-      <motion.div
-        className="section-heading"
-        {...(reducedMotion
-          ? {}
-          : { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 } })}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55 }}
-      >
-        <p className="section-index">02 / EXPERTISE</p>
-        <h2>Three disciplines.<br />One curious engineer.</h2>
-      </motion.div>
+      <SectionHeading index="02 / EXPERTISE">
+        Three disciplines.<br />One curious engineer.
+      </SectionHeading>
       <div className="skill-grid">
         {skills.map((group, index) => (
           <motion.article

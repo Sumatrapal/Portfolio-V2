@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Terminal } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const responses = {
   about: {
@@ -38,6 +39,7 @@ const responses = {
 };
 
 function DeveloperTerminal() {
+  const reducedMotion = useReducedMotion();
   const [command, setCommand] = useState("");
   const [history, setHistory] = useState([]);
   const inputRef = useRef(null);
@@ -80,12 +82,24 @@ function DeveloperTerminal() {
 
   return (
     <section id="terminal" className="terminal-section section-pad">
-      <div className="terminal-heading">
+      <motion.div
+        className="terminal-heading"
+        initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: reducedMotion ? 0 : 0.45 }}
+      >
         <p className="section-index">A SMALL INTERACTIVE</p>
         <h2>Developer terminal</h2>
         <p>Try a command to explore the portfolio without leaving the keyboard.</p>
-      </div>
-      <div className="terminal-window">
+      </motion.div>
+      <motion.div
+        className="terminal-window"
+        initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.08 }}
+      >
         <div className="terminal-bar">
           <span className="terminal-dots" aria-hidden="true"><i /><i /><i /></span>
           <span><Terminal size={14} /> sumatra / portfolio</span>
@@ -94,7 +108,13 @@ function DeveloperTerminal() {
         <div className="terminal-output" role="log" aria-live="polite" aria-relevant="additions">
           <p className="terminal-welcome">A tiny guided tour. Type <code>help</code> to begin.</p>
           {history.map((item, index) => (
-            <div className="terminal-entry" key={`${item.command}-${index}`}>
+            <motion.div
+              className="terminal-entry"
+              key={`${item.command}-${index}`}
+              initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reducedMotion ? 0 : 0.2 }}
+            >
               <p className="terminal-command"><span aria-hidden="true">$</span> {item.command}</p>
               <p>{item.text}</p>
               {item.href && (
@@ -102,7 +122,7 @@ function DeveloperTerminal() {
                   {item.link} <ArrowUpRight size={13} />
                 </a>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
         <form className="terminal-form" onSubmit={runCommand}>
@@ -120,7 +140,7 @@ function DeveloperTerminal() {
           <button type="submit">Run</button>
         </form>
         <p className="terminal-hint">Try <code>about</code>, <code>projects</code>, or <code>contact</code>. Press <kbd>?</kbd> to focus.</p>
-      </div>
+      </motion.div>
     </section>
   );
 }

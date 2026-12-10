@@ -5,6 +5,7 @@ import { achievements } from "../../data/achievements";
 import { experience } from "../../data/experience";
 import { createMilestones } from "../../data/navigation";
 import { projects } from "../../data/projects";
+import SectionHeading from "../shared/SectionHeading";
 
 const milestones = createMilestones({ experience, projects, achievements });
 
@@ -15,27 +16,30 @@ function JourneySection() {
 
   return (
     <section id="journey" className="journey section-pad">
-      <div className="section-heading">
-        <p className="section-index">05 / CAREER MILESTONES</p>
-        <h2>A path shaped<br />by making.</h2>
-      </div>
+      <SectionHeading index="05 / CAREER MILESTONES">
+        A path shaped<br />by making.
+      </SectionHeading>
       <p className="journey-intro">
         Select a milestone to see the education, work, projects, and achievements documented here.
       </p>
       <div className="journey-layout">
         <div className="milestone-list" role="group" aria-label="Career milestones">
-          {milestones.map((milestone) => (
-            <button
+          {milestones.map((milestone, index) => (
+            <motion.button
               key={milestone.id}
               type="button"
               className={milestone.id === activeMilestone ? "selected" : ""}
               aria-pressed={milestone.id === activeMilestone}
               onClick={() => setActiveMilestone(milestone.id)}
+              initial={reducedMotion ? false : { opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: reducedMotion ? 0 : 0.35, delay: reducedMotion ? 0 : index * 0.035 }}
             >
               <span>{milestone.label}</span>
               <strong>{milestone.title}</strong>
               <small>{milestone.category}</small>
-            </button>
+            </motion.button>
           ))}
         </div>
         {selectedMilestone && (

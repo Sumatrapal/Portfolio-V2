@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { projectFilters, projects } from "../../data/projects";
+import SectionHeading from "../shared/SectionHeading";
 
 function ProjectsSection({ onOpenCaseStudy }) {
   const reducedMotion = useReducedMotion();
@@ -12,17 +13,9 @@ function ProjectsSection({ onOpenCaseStudy }) {
 
   return (
     <section id="projects" className="projects section-pad">
-      <motion.div
-        className="section-heading projects-heading"
-        {...(reducedMotion
-          ? {}
-          : { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 } })}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55 }}
-      >
-        <p className="section-index">03 / SELECTED WORK</p>
-        <h2>Ideas, explored<br />through <em>software.</em></h2>
-      </motion.div>
+      <SectionHeading index="03 / SELECTED WORK" className="projects-heading">
+        Ideas, explored<br />through <em>software.</em>
+      </SectionHeading>
       <div className="project-filter-row">
         <div className="project-filters" role="group" aria-label="Filter projects by area">
           {projectFilters.map((filter) => (
@@ -48,36 +41,54 @@ function ProjectsSection({ onOpenCaseStudy }) {
             className={`project-card project-card-${index + 1}`}
             key={project.slug}
             initial={reducedMotion ? false : { opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reducedMotion ? { duration: 0 } : { duration: 0.35, delay: index % 2 * 0.05 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
+            transition={reducedMotion ? { duration: 0 } : { duration: 0.42, delay: index % 2 * 0.06 }}
+            onPointerMove={(event) => {
+              if (
+                reducedMotion ||
+                event.pointerType !== "mouse" ||
+                !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+              ) return;
+
+              const bounds = event.currentTarget.getBoundingClientRect();
+              const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+              const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+              event.currentTarget.style.setProperty("--tilt-x", `${x * 1.4}deg`);
+              event.currentTarget.style.setProperty("--tilt-y", `${y * -1.4}deg`);
+            }}
+            onPointerLeave={(event) => {
+              event.currentTarget.style.setProperty("--tilt-x", "0deg");
+              event.currentTarget.style.setProperty("--tilt-y", "0deg");
+            }}
           >
-            <div className="project-media">
-              {project.image ? (
-                <img src={project.image} alt={`${project.title} project screenshot`} loading="lazy" />
-              ) : (
-                <div className="desktop-placeholder"><span>ET</span><p>Screenshot not available</p></div>
-              )}
-              <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
-            </div>
-            <div className="project-body">
-              <p className="project-category">{project.category}</p>
-              <div className="project-title-row">
-                <h3>{project.title}</h3>
-                {project.status && <span className="project-status">{project.status}</span>}
-              </div>
-              <p className="project-description">{project.description}</p>
-              <p className="project-focus">{project.focus}</p>
-              <div className="tech-list">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
-              <div className="project-links">
-                <a href={project.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>
-                {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>}
-                {project.caseStudy && (
-                  <button type="button" onClick={() => onOpenCaseStudy(project)} aria-haspopup="dialog">
-                    Behind the build <ArrowUpRight size={15} />
-                  </button>
+            <div className="project-card-inner">
+              <div className="project-media">
+                {project.image ? (
+                  <img src={project.image} alt={`${project.title} project screenshot`} loading="lazy" />
+                ) : (
+                  <div className="desktop-placeholder"><span>ET</span><p>Screenshot not available</p></div>
                 )}
+                <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <div className="project-body">
+                <p className="project-category">{project.category}</p>
+                <div className="project-title-row">
+                  <h3>{project.title}</h3>
+                  {project.status && <span className="project-status">{project.status}</span>}
+                </div>
+                <p className="project-description">{project.description}</p>
+                <p className="project-focus">{project.focus}</p>
+                <div className="tech-list">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
+                <div className="project-links">
+                  <a href={project.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>
+                  {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>}
+                  {project.caseStudy && (
+                    <button type="button" onClick={() => onOpenCaseStudy(project)} aria-haspopup="dialog">
+                      Behind the build <ArrowUpRight size={15} />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </motion.article>
