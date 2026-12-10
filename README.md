@@ -1,21 +1,43 @@
-# Sumatra Pal — Portfolio
+# Portfolio V2
 
-A responsive personal portfolio built with React 19, Vite, Tailwind CSS 4, Framer Motion, and Lucide React.
+A personal developer portfolio showcasing my projects, technical skills, professional experience, achievements, and journey as a Computer Science Engineering student.
 
-## Development
+**Live Website:** https://myportfolio-ten-eta-23.vercel.app/
+
+## Built With
+
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+
+## Features
+
+- Responsive and modern UI
+- Interactive project showcase
+- Animated user interface
+- Professional experience and achievements
+- Interactive certificate gallery
+- Dark and light themes
+- Interactive terminal
+- Contact and social links
+
+## Run Locally
 
 ```bash
+git clone https://github.com/Sumatrapal/Portfolio-V2.git
+cd Portfolio-V2
 npm install
 npm run dev
 ```
 
-## Production
+## Connect
 
-```bash
-npm run build
-npm run preview
-```
+- **GitHub:** https://github.com/Sumatrapal
+- **Portfolio:** https://myportfolio-ten-eta-23.vercel.app/
 
-## Content
+---
 
-Profile content is maintained directly in `src/App.jsx`. Project screenshots and the resume are stored in `public/`.
+Built with curiosity, creativity, and continuous learning.
