@@ -35,13 +35,16 @@ function HeroSection() {
       <motion.div
         className="portrait-placeholder"
         role="img"
-        aria-label="Portrait placeholder for Sumatra Pal"
+        aria-label="Professional portrait of Sumatra Pal"
         {...entrance}
         transition={{ duration: 0.8, delay: 0.12 }}
       >
         <div className="portrait-index">PROFILE / 2026</div>
-        <div className="portrait-monogram">SP</div>
-        <p>Portrait photograph<br />to be added</p>
+        <img
+          className="portrait-photo"
+          src="/Professional photo.jpeg"
+          alt="Sumatra Pal"
+        />
         <span className="portrait-caption">Software · Full Stack · Applied AI</span>
       </motion.div>
       <a className="hero-scroll" href="#about">
