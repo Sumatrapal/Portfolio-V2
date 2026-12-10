@@ -8,7 +8,7 @@ function ExpertiseSection() {
   return (
     <section id="expertise" className="expertise section-pad">
       <SectionHeading index="02 / EXPERTISE">
-        Three disciplines.<br />One curious engineer.
+        What I can<br /><em>build.</em>
       </SectionHeading>
       <div className="skill-grid">
         {skills.map((group, index) => (
@@ -26,6 +26,7 @@ function ExpertiseSection() {
             </div>
             <h3>{group.title}</h3>
             <p className="skill-description">{group.description}</p>
+            {group.evidence && <p className="skill-evidence">{group.evidence}</p>}
             <details className="skill-details">
               <summary>Explore focus areas</summary>
               <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>

@@ -19,11 +19,27 @@ export const projects = [
       objective:
         "Make Vedic knowledge approachable through a responsive web interface and AI-assisted personal guidance.",
       approach:
-        "The public repository describes a modular React and Vite application, with dedicated views for guidance, text exploration, and a shloka library. Its AI integration uses OpenRouter.",
+        "The published React and Vite application separates guidance, text exploration, and the shloka library while using OpenRouter for AI-assisted conversations.",
       features: [
         "AI-powered personal guidance and conversation",
         "Vedic text exploration and a curated library of 205+ shlokas",
         "Daily wisdom and a multi-conversation interface",
+      ],
+      challenges: [
+        {
+          label: "Chat request handling",
+          problem: "An earlier implementation used duplicate or nested handleSend logic, making chat submission and asynchronous request handling difficult to follow.",
+          approach: "During historical debugging, I consolidated submission logic into one asynchronous handler and a single request flow.",
+          lesson: "The exercise reinforced asynchronous debugging, simpler event-handler structure, and maintainable request code.",
+          historical: "This experience came from an earlier implementation and is separate from the published React + Vite architecture.",
+        },
+        {
+          label: "API routing and response handling",
+          problem: "A missing /api/chat route in an earlier Next.js implementation produced 404 responses and JSON parsing errors.",
+          approach: "The historical fix involved identifying the missing route, implementing app/api/chat/route.ts, and checking response validation.",
+          lesson: "It clarified frontend/API communication, routing errors, and the need to account for response formats.",
+          historical: "This Next.js debugging experience is not presented as part of VedaSphere's current React + Vite setup.",
+        },
       ],
     },
   },
@@ -45,11 +61,25 @@ export const projects = [
       objective:
         "Help visitors find a movie by starting with how they feel, then narrowing by movie type or genre.",
       approach:
-        "The published project uses a vanilla HTML, CSS, and JavaScript interface with TMDB movie data.",
+        "The vanilla HTML, CSS, and JavaScript interface presents TMDB movie data through mood-first discovery, optional filters, and contextual detail views.",
       features: [
         "Mood selection with optional movie-type and genre filters",
         "Curated initial suggestions with an option to explore more",
         "Recommendation explanations and movie-detail modals",
+      ],
+      challenges: [
+        {
+          label: "Mood-based discovery",
+          problem: "Traditional discovery often starts with genres, while a viewer may know the mood they want without knowing a genre.",
+          approach: "I designed a mood-led entry point with optional movie-type and genre filters, keeping selection lightweight.",
+          lesson: "This clarified how to translate a user's intent into an intuitive discovery workflow.",
+        },
+        {
+          label: "Meaningful recommendation presentation",
+          problem: "A list of titles does not explain why a recommendation may fit a viewer's preferences.",
+          approach: "I included recommendation explanations and movie-detail modals to add context around each dynamic result.",
+          lesson: "The work reinforced the balance between useful detail and an uncluttered browsing experience.",
+        },
       ],
     },
   },
@@ -78,6 +108,20 @@ export const projects = [
         "Guided reflection flow with an end-of-session summary",
         "Tools for untangling thoughts, separating facts from fears, comparing options, and exploring perspectives",
         "Browser-saved reflections, with controls to export or delete saved data",
+      ],
+      challenges: [
+        {
+          label: "Structuring an unstructured thought process",
+          problem: "During uncertainty, people may find it difficult to distinguish facts, assumptions, fears, and possible outcomes.",
+          approach: "I designed separate reflection tools and a guided flow that organises thoughts without deciding for the user.",
+          lesson: "This work reinforced structured user journeys and careful, user-controlled decision-support design.",
+        },
+        {
+          label: "Client-side persistence",
+          problem: "The prototype needed to preserve reflections without adding a backend dependency.",
+          approach: "I used browser localStorage and added export and deletion controls for saved reflections.",
+          lesson: "It provided practical experience with browser-side data, persistence, and user control over personal information.",
+        },
       ],
     },
   },

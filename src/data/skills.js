@@ -5,67 +5,65 @@ export const skills = [
     number: "01",
     title: "Software Engineering",
     description:
-      "Reasoning from fundamentals to build reliable, maintainable software.",
+      "I use programming fundamentals to break down problems, structure implementations, and improve maintainability.",
     Icon: Code2,
     items: ["C++", "Data Structures", "Algorithms", "OOP", "Problem Solving"],
+    evidence: "Practical foundations for implementation, debugging, and technical problem solving.",
   },
   {
     number: "02",
     title: "Full Stack Development",
     description:
-      "Connecting considered interfaces to APIs, application logic, and data.",
+      "I build browser interfaces and connect them to application logic, APIs, and client-side data.",
     Icon: Layers,
     items: [
       "JavaScript",
       "TypeScript",
       "React",
       "Next.js",
-      "Angular",
       "Node.js",
       "Express",
       "REST APIs",
       "SQL",
     ],
+    evidence: "Applied across CineMuse, ClearWithin, and VedaSphere.",
   },
   {
     number: "03",
     title: "Applied AI / ML",
     description:
-      "Exploring practical ways to connect data and intelligent capabilities to products.",
+      "I integrate AI capabilities into user-facing workflows and ground experiments in practical product questions.",
     Icon: Brain,
     items: [
       "Python",
       "ML Fundamentals",
       "Data Analysis",
       "AI API Integration",
-      "Model Integration",
     ],
+    evidence: "Demonstrated through AI-assisted guidance in VedaSphere.",
   },
 ];
 
 export const exploring = [
   {
-    title: "Applied AI Engineering",
-    description:
-      "Exploring how AI capabilities can be thoughtfully integrated into useful software.",
+    title: "LLM-powered application development",
+    description: "Investigating how prompts, response handling, and UI states come together in useful AI-supported workflows.",
     Icon: Brain,
+    status: "Experimenting",
+    note: "Following the patterns established by VedaSphere while evaluating maintainable implementation choices.",
   },
   {
-    title: "DSA with C++",
-    description:
-      "Practising data structures, algorithms, and problem-solving fundamentals.",
-    Icon: Code2,
-  },
-  {
-    title: "Full Stack Engineering",
-    description:
-      "Developing across interfaces, APIs, application logic, and data.",
-    Icon: Code2,
-  },
-  {
-    title: "Software Engineering",
-    description:
-      "Strengthening foundations in design, maintainability, and reliable implementation.",
+    title: "Practical model evaluation",
+    description: "Learning to judge AI behavior through focused scenarios, consistency checks, and response quality.",
     Icon: Layers,
+    status: "Exploring",
+    note: "Interested in repeatable checks rather than treating model output as inherently correct.",
+  },
+  {
+    title: "Applied AI deployment",
+    description: "Investigating the boundaries around API integration, user-facing error states, and responsible product behavior.",
+    Icon: Code2,
+    status: "Building",
+    note: "Extending the learning from API and chat-flow work without assuming production maturity.",
   },
 ];

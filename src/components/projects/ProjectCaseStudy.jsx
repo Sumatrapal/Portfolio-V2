@@ -107,7 +107,28 @@ function ProjectCaseStudy({ project, onClose }) {
 
         <section className="case-study-retrospective">
           <h3>Challenges, contribution &amp; lessons</h3>
-          <p>The available project materials do not document these retrospective details or measured outcomes, so they are intentionally left for a verified first-person account.</p>
+          {project.caseStudy.challenges?.length ? (
+            <div className="challenge-list">
+              {project.caseStudy.challenges.map((challenge, index) => (
+                <article className="challenge-item" key={challenge.label}>
+                  <div className="challenge-number">{String(index + 1).padStart(2, "0")}</div>
+                  <div className="challenge-copy">
+                    <h4>{challenge.label}</h4>
+                    <dl>
+                      <div><dt>Problem</dt><dd>{challenge.problem}</dd></div>
+                      <div><dt>Approach</dt><dd>{challenge.approach}</dd></div>
+                      <div><dt>Lesson</dt><dd>{challenge.lesson}</dd></div>
+                    </dl>
+                    {challenge.historical && (
+                      <p className="historical-context">{challenge.historical}</p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="case-study-placeholder">Retrospective challenge details are not yet available and remain intentionally incomplete.</p>
+          )}
         </section>
         <p className="case-study-transparency">This summary sticks to information documented in the project repository and avoids inferring personal implementation details.</p>
         <div className="case-study-links">
