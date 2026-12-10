@@ -1,0 +1,37 @@
+.certificates{max-width:1440px;margin:auto;border-top:1px solid var(--border);padding-top:100px;padding-bottom:100px}
+.certificate-gallery{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(34px,7vw,100px);align-items:center}
+.certificate-viewer{min-width:0}
+.certificate-stage{position:relative;width:min(100%,760px);margin:auto;touch-action:pan-y;cursor:grab;outline-offset:8px}
+.certificate-stage:active{cursor:grabbing}
+.certificate-layer,.certificate-front{position:absolute;inset:0;overflow:hidden;border:1px solid var(--border);background:var(--surface);box-shadow:0 20px 55px #00000012}
+.certificate-layer{pointer-events:none}
+.certificate-layer-2{transform:translate(18px,18px) rotate(1.3deg);opacity:.45}
+.certificate-layer-1{transform:translate(9px,9px) rotate(.65deg);opacity:.72}
+.certificate-front{z-index:2;display:grid;place-items:center}
+.certificate-preview-image{width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none}
+.certificate-featured{position:absolute;top:12px;left:12px;z-index:3;padding:6px 9px;background:var(--blue);color:#fff;font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.12em}
+.certificate-unavailable-preview{display:grid;place-items:center;gap:12px;width:100%;height:100%;padding:20px;text-align:center;background:linear-gradient(145deg,var(--soft),var(--surface));color:var(--muted);font-family:"DM Mono",monospace;font-size:11px}
+.certificate-unavailable-preview svg{color:var(--blue)}
+.certificate-drag-hint{position:absolute;z-index:4;right:12px;bottom:12px;padding:6px 8px;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--muted);font-family:"DM Mono",monospace;font-size:8px;letter-spacing:.1em;pointer-events:none}
+.certificate-controls{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:28px}
+.certificate-controls button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.certificate-controls button:hover{border-color:var(--blue);color:var(--blue)}
+.certificate-controls p{margin:0;color:var(--muted);font-family:"DM Mono",monospace;font-size:11px}
+.certificate-controls p span:first-child{color:var(--blue)}
+.certificate-progress{height:2px;margin:12px auto 0;overflow:hidden;background:var(--border)}
+.certificate-progress span{display:block;width:100%;height:100%;transform-origin:left;background:var(--blue);transition:transform .28s ease}
+.certificate-details{min-width:0}
+.certificate-category{margin-bottom:20px;color:var(--blue);font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.certificate-details h3{margin:0 0 28px;font-size:clamp(27px,3vw,42px);line-height:1.08;letter-spacing:-.05em}
+.certificate-details dl{margin:0;border-top:1px solid var(--border)}
+.certificate-details dl>div{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+.certificate-details dt{color:var(--muted);font-family:"DM Mono",monospace;font-size:10px}
+.certificate-details dd{margin:0;font-size:13px;line-height:1.5}
+.certificate-topics{display:flex;flex-wrap:wrap;gap:7px;margin:23px 0}
+.certificate-topics span{padding:7px 10px;border:1px solid var(--border);border-radius:22px;color:var(--muted);font-family:"DM Mono",monospace;font-size:9px}
+.certificate-original{width:max-content;margin-top:4px}
+.certificate-missing{margin:18px 0 0;padding:12px 14px;border-left:2px solid var(--blue);background:var(--soft);color:var(--muted);font-size:12px;line-height:1.6}
+.certificate-navigation-hint{margin:24px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:850px){.certificate-gallery{grid-template-columns:1fr;gap:42px}.certificate-stage{width:min(100%,680px)}.certificate-details{max-width:680px;margin:0 auto}}
+@media(max-width:600px){.certificates{padding-top:76px;padding-bottom:76px}.certificate-gallery{gap:34px}.certificate-layer-2{transform:translate(10px,12px) rotate(1deg)}.certificate-layer-1{transform:translate(5px,6px) rotate(.5deg)}.certificate-controls{margin-top:22px}.certificate-details h3{font-size:30px}.certificate-details dl>div{grid-template-columns:74px 1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){.certificate-progress span,.certificate-controls button{transition:none}}

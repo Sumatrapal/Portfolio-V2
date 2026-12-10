@@ -3,7 +3,7 @@
 
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:96px; }
-body { margin:0; min-width:320px; font-family:"Inter",sans-serif; background:var(--bg); color:var(--text); transition:background .25s,color .25s; }
+body { margin:0; min-width:0; overflow-x:clip; font-family:"Inter",sans-serif; background:var(--bg); color:var(--text); transition:background .25s,color .25s; }
 button,a { font:inherit; }
 a { color:inherit; text-decoration:none; }
 img { display:block; max-width:100%; }
