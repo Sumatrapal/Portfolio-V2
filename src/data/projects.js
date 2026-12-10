@@ -1,5 +1,50 @@
 export const projects = [
   {
+    slug: "careflow",
+    title: "CareFlow",
+    category: "Full Stack / Healthcare Management",
+    areas: ["Web Development"],
+    description:
+      "A role-based healthcare management platform for patient registration, doctor discovery, appointment scheduling, and administration.",
+    focus: "Role-based workflows · Appointment management",
+    status: "Completed",
+    stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "JWT"],
+    github: "https://github.com/Sumatrapal/CareFlow",
+    live: "https://careflow-one-gamma.vercel.app/",
+    monogram: "CF",
+    previewLabel: "CareFlow platform",
+    caseStudy: {
+      status: "Completed",
+      overview:
+        "CareFlow is a full-stack healthcare management platform for patients, doctors, and administrators, built around role-specific registration, profiles, and appointment workflows.",
+      objective:
+        "Provide a structured way for patients to discover doctors and manage appointments, while giving doctors and administrators distinct operational views.",
+      approach:
+        "The React and Vite frontend uses role-aware interfaces and API calls. An Express and MongoDB backend manages users and appointments, with JWT authentication, bcrypt password handling, role-based authorization, and scheduling checks.",
+      features: [
+        "Patient registration, login, profile access, doctor discovery, and appointment management",
+        "Doctor login with appointment confirmation, rejection, completion, and cancellation",
+        "Administrator account management, system statistics, users, and appointment monitoring",
+        "JWT authentication and role-based authorization",
+        "MongoDB-backed records with scheduling overlap checks",
+      ],
+      challenges: [
+        {
+          label: "Role-specific system workflows",
+          problem: "Patient, doctor, and administrator users require different permissions and actions while sharing the same underlying platform.",
+          approach: "I separated the interface and API responsibilities by role, using protected endpoints and role-based authorization for account and appointment operations.",
+          lesson: "This work clarified how authentication, authorization, and interface structure need to align across a multi-role application.",
+        },
+        {
+          label: "Appointment state and scheduling",
+          problem: "Appointment booking needs to preserve valid states and avoid overlapping schedules for the same doctor.",
+          approach: "I documented and implemented status transitions and scheduling overlap checks inside MongoDB transactions.",
+          lesson: "The project reinforced the importance of server-side validation and considering data consistency alongside the booking interface.",
+        },
+      ],
+    },
+  },
+  {
     slug: "vedasphere",
     title: "VedaSphere",
     category: "AI / Web Application",
