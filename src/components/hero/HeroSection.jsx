@@ -15,6 +15,25 @@ function HeroSection() {
   const smoothY = useSpring(pointerY, { stiffness: 90, damping: 24, mass: 0.7 });
   const portraitX = useTransform(smoothX, [-1, 1], [-6, 6]);
   const portraitY = useTransform(smoothY, [-1, 1], [-5, 5]);
+  const cubeRotateX = useTransform(smoothY, [-1, 1], [16, -16]);
+  const cubeRotateY = useTransform(smoothX, [-1, 1], [-20, 20]);
+  const titleVariants = reducedMotion
+    ? undefined
+    : {
+      hidden: {},
+      visible: { transition: { staggerChildren: 0.045, delayChildren: 0.06 } },
+    };
+  const wordVariants = reducedMotion
+    ? undefined
+    : {
+      hidden: { opacity: 0, y: "0.35em", rotateX: 10 },
+      visible: {
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+      },
+    };
 
   function handlePointerMove(event) {
     if (
@@ -51,11 +70,17 @@ function HeroSection() {
         </motion.p>
         <motion.h1
           id="hero-title"
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.65, delay: reducedMotion ? 0 : 0.08 }}
+          initial={reducedMotion ? false : "hidden"}
+          animate={reducedMotion ? undefined : "visible"}
+          variants={titleVariants}
         >
-          Building ideas into <em>intelligent software.</em>
+          <motion.span className="hero-word" variants={wordVariants}>Building</motion.span>{" "}
+          <motion.span className="hero-word" variants={wordVariants}>ideas</motion.span>{" "}
+          <motion.span className="hero-word" variants={wordVariants}>into</motion.span>{" "}
+          <em>
+            <motion.span className="hero-word" variants={wordVariants}>intelligent</motion.span>{" "}
+            <motion.span className="hero-word" variants={wordVariants}>software.</motion.span>
+          </em>
         </motion.h1>
         <motion.p
           className="hero-intro"
@@ -99,6 +124,16 @@ function HeroSection() {
         transition={{ duration: reducedMotion ? 0 : 0.8, delay: reducedMotion ? 0 : 0.12 }}
       >
         <div className="portrait-index">PROFILE / 2026</div>
+        <span className="portrait-geometry-float" aria-hidden="true">
+          <motion.svg
+            className="portrait-geometry"
+            viewBox="0 0 64 64"
+            style={{ rotateX: cubeRotateX, rotateY: cubeRotateY }}
+          >
+            <path d="m32 5 23 13v28L32 59 9 46V18L32 5Z" />
+            <path d="m9 18 23 14 23-14M32 32v27M32 5v27" />
+          </motion.svg>
+        </span>
         <img
           className="portrait-photo"
           src="/Professional photo.jpeg"

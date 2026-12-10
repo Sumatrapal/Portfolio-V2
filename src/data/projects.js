@@ -7,13 +7,13 @@ export const projects = [
     description:
       "An AI-powered Vedic guidance platform combining conversational discovery with curated wisdom and shloka exploration.",
     focus: "Knowledge discovery · Conversational guidance",
-    status: "Active development",
+    status: "Completed",
     stack: ["React", "Vite", "OpenRouter API"],
     github: "https://github.com/Sumatrapal/VedaSphere",
     live: "https://veda-sphere.vercel.app/",
     image: "/images/projects/vedasphere.png",
     caseStudy: {
-      status: "Active development",
+      status: "Completed",
       overview:
         "A Vedic guidance experience built around conversational exploration, curated wisdom, and shloka discovery.",
       objective:
@@ -50,6 +50,34 @@ export const projects = [
         "Mood selection with optional movie-type and genre filters",
         "Curated initial suggestions with an option to explore more",
         "Recommendation explanations and movie-detail modals",
+      ],
+    },
+  },
+  {
+    slug: "clearwithin",
+    title: "ClearWithin",
+    category: "Web Application / Reflection Tool",
+    areas: ["Web Development"],
+    description:
+      "A browser-based reflection prototype for organizing difficult thoughts, exploring perspectives, and considering a thoughtful next step.",
+    focus: "Guided reflection · Decision support",
+    status: "Prototype in progress",
+    stack: ["HTML", "CSS", "JavaScript", "localStorage"],
+    github: "https://github.com/Sumatrapal/ClearWithin",
+    live: "https://clearwithin.vercel.app/",
+    image: "/images/projects/clearwithin.png",
+    caseStudy: {
+      status: "Prototype in progress",
+      overview:
+        "ClearWithin is a client-side reflection and decision-support prototype that helps people explore uncertainty without making decisions for them.",
+      objective:
+        "Offer a calm, structured way to reflect, separate facts from assumptions and fears, and consider options before choosing a next step.",
+      approach:
+        "The project uses HTML, CSS, and JavaScript. Reflection guidance is scripted rather than powered by a live AI service, and saved reflections are stored in the browser.",
+      features: [
+        "Guided reflection flow with an end-of-session summary",
+        "Tools for untangling thoughts, separating facts from fears, comparing options, and exploring perspectives",
+        "Browser-saved reflections, with controls to export or delete saved data",
       ],
     },
   },

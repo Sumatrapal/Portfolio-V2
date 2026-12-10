@@ -37,13 +37,13 @@ function ProjectsSection({ onOpenCaseStudy }) {
       <div className="project-grid">
         {visibleProjects.map((project, index) => (
           <motion.article
-            layout={!reducedMotion}
+            layout={reducedMotion ? false : "position"}
             className={`project-card project-card-${index + 1}`}
             key={project.slug}
             initial={reducedMotion ? false : { opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={reducedMotion ? { duration: 0 } : { duration: 0.42, delay: index % 2 * 0.06 }}
+            transition={reducedMotion ? { duration: 0 } : { duration: 0.45, delay: index * 0.08 }}
             onPointerMove={(event) => {
               if (
                 reducedMotion ||
@@ -67,14 +67,24 @@ function ProjectsSection({ onOpenCaseStudy }) {
                 {project.image ? (
                   <img src={project.image} alt={`${project.title} project screenshot`} loading="lazy" />
                 ) : (
-                  <div className="desktop-placeholder"><span>ET</span><p>Screenshot not available</p></div>
+                  <div className="desktop-placeholder">
+                    <span>{project.monogram || "ET"}</span>
+                    <p>{project.previewLabel || "Screenshot not available"}</p>
+                  </div>
                 )}
                 <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <div className="project-body">
                 <p className="project-category">{project.category}</p>
                 <div className="project-title-row">
-                  <h3>{project.title}</h3>
+                  <motion.h3
+                    initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: reducedMotion ? 0 : 0.35, delay: reducedMotion ? 0 : 0.12 }}
+                  >
+                    {project.title}
+                  </motion.h3>
                   {project.status && <span className="project-status">{project.status}</span>}
                 </div>
                 <p className="project-description">{project.description}</p>

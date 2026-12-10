@@ -8,13 +8,13 @@ import ExploringSection from "./components/expertise/ExploringSection";
 import ProjectsSection from "./components/projects/ProjectsSection";
 import ProjectCaseStudy from "./components/projects/ProjectCaseStudy";
 import ExperienceSection from "./components/experience/ExperienceSection";
-import JourneySection from "./components/experience/JourneySection";
 import AchievementsSection from "./components/achievements/AchievementsSection";
 import CertificatesSection from "./components/certificates/CertificatesSection";
 import EducationSection from "./components/education/EducationSection";
 import BeyondCodeSection from "./components/beyond/BeyondCodeSection";
 import ContactSection from "./components/contact/ContactSection";
 import Footer from "./components/layout/Footer";
+import CursorAura from "./components/shared/CursorAura";
 import DeveloperTerminal from "./components/shared/DeveloperTerminal";
 import { navItems } from "./data/navigation";
 import { useActiveSection } from "./hooks/useActiveSection";
@@ -52,7 +52,6 @@ function App() {
         <ExploringSection />
         <ProjectsSection onOpenCaseStudy={setActiveProject} />
         <ExperienceSection />
-        <JourneySection />
         <AchievementsSection />
         <CertificatesSection />
         <EducationSection />
@@ -61,6 +60,7 @@ function App() {
         <ContactSection />
       </main>
       <Footer />
+      <CursorAura />
       {activeProject && (
         <ProjectCaseStudy project={activeProject} onClose={closeProject} />
       )}
